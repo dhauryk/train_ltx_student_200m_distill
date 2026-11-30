@@ -1,0 +1,51 @@
+[build-system]
+requires = ["poetry-core>=1.9.0"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.poetry]
+name = "ltx-general-video-09b"
+version = "0.1.0"
+description = "Disk-bounded LTX 2B to 0.9B general-video capacity distillation"
+authors = ["Research User"]
+package-mode = true
+packages = [{ include = "ltx09b", from = "src" }]
+
+[[tool.poetry.source]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+priority = "explicit"
+
+[tool.poetry.dependencies]
+python = ">=3.11,<3.13"
+torch = { version = "2.9.1+cu128", source = "pytorch-cu128" }
+torchvision = { version = "0.24.1+cu128", source = "pytorch-cu128" }
+diffusers = "^0.36.0"
+transformers = "^4.57.3"
+accelerate = "^1.12.0"
+safetensors = "^0.4.5"
+huggingface-hub = ">=0.34.0,<1.0"
+sentencepiece = ">=0.2.0,<0.3.0"
+protobuf = ">=4.25.0,<6.0.0"
+datasets = "^4.4.0"
+pyarrow = "^21.0.0"
+av = "^16.0.0"
+numpy = "^2.0.0"
+pillow = "^10.0.0"
+pyyaml = "^6.0.2"
+requests = "^2.32.0"
+tqdm = "^4.66.0"
+lpips = "^0.1.4"
+imageio = "^2.34.0"
+imageio-ffmpeg = "^0.5.1"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^8.3.0"
+ruff = "^0.8.0"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

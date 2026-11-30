@@ -1,0 +1,79 @@
+project:
+  workspace: workspace
+  seed: 42
+  disk_limit_gb: 120
+  reserve_gb: 10
+  raw_staging_gb: 5
+  pack_ring_gb: 40
+
+teacher:
+  model_id: Lightricks/LTX-Video
+  revision: 8984fa25007f376c1a299016d0957a37a2f797bb
+  dtype: bfloat16
+
+student:
+  num_layers: 24
+  num_attention_heads: 24
+  attention_head_dim: 64
+  cross_attention_dim: 1536
+  caption_channels: 4096
+  calibration_samples: 2000
+  initialization_path: workspace/initial_student
+
+data:
+  openvid:
+    repo_id: Dev-Jahn/OpenVid-1M-wds
+    revision: main
+    weight: 0.65
+  finevideo:
+    repo_id: HuggingFaceFV/finevideo
+    revision: main
+    weight: 0.25
+  image_view_weight: 0.10
+  t2v_probability: 0.50
+  i2v_probability: 0.50
+  pack_target_mb: 768
+  shuffle_seed: 42
+  max_caption_tokens: 256
+  target_fps: 25
+  buckets:
+    - [512, 512, 49]
+    - [448, 768, 49]
+    - [768, 448, 49]
+    - [384, 640, 97]
+    - [640, 384, 97]
+
+training:
+  repair_updates: 10000
+  max_updates: 100000
+  batch_size: 1
+  gradient_accumulation: 8
+  learning_rate: 0.00002
+  min_learning_rate_ratio: 0.10
+  warmup_updates: 1000
+  weight_decay: 0.01
+  max_grad_norm: 1.0
+  task_loss_weight_repair: 0.10
+  task_loss_weight_main: 0.30
+  caption_dropout: 0.10
+  checkpoint_every: 250
+  validate_every: 1000
+  log_every: 10
+  num_workers: 0
+
+validation:
+  samples: 8
+  guidance_scale: 3.0
+  inference_steps: 25
+
+generation:
+  image: girl_project_crop_512x512.jpg
+  prompt: A cinematic close-up video of a woman blinking, smiling naturally, and turning her head slightly while her hair moves in a gentle breeze.
+  negative_prompt: worst quality, blurry, jittery, distorted, inconsistent motion, watermark, text
+  width: 512
+  height: 512
+  frames: 49
+  fps: 25
+  inference_steps: 25
+  guidance_scale: 2.0
+  seed: 42
