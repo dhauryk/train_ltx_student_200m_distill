@@ -173,3 +173,7 @@ poetry run python generate.py --config config/train.yaml
 
 This verifies the actual model download, CUDA kernels, structural converter,
 VAE/T5 preprocessing, and image-to-video pipeline on the target machine.
+
+
+poetry run python train.py --config config/train.yaml \
+  2>&1 | tee -a workspace/train.log
